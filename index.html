@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Feliz San Valentín ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #120018, #3a003a, #ff4b6e);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .scene {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .tree {
+      position: relative;
+      width: 300px;
+      height: 420px;
+    }
+
+    .trunk {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 22px;
+      height: 0;
+      background: linear-gradient(#6b3f2a, #3a1f14);
+      border-radius: 12px;
+      animation: growTrunk 2s forwards;
+    }
+
+    @keyframes growTrunk {
+      to { height: 180px; }
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 170px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 280px;
+      height: 220px;
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 6px;
+      opacity: 0;
+      animation: showDots 2s 1.8s forwards;
+    }
+
+    @keyframes showDots {
+      to { opacity: 1; }
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffd1dc, #ff4b6e);
+      animation: float 3s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .hidden { display: none; }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      padding: 40px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      max-width: 420px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+      animation: fadeIn 1.2s ease;
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    p { font-size: 1.1rem; line-height: 1.6; }
+
+    .heart {
+      font-size: 3rem;
+      margin: 15px 0;
+      animation: beat 1.2s infinite;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hint {
+      position: absolute;
+      bottom: 40px;
+      font-size: .9rem;
+      opacity: .8;
+    }
+
+    iframe { display:none; }
+  </style>
+</head>
+<body>
+
+  <!-- Música (YouTube) -->
+  <iframe id="music" src="https://www.youtube.com/embed/o_1aF54DO60?enablejsapi=1&autoplay=1&mute=1" allow="autoplay"></iframe>
+
+  <div class="scene" id="scene">
+
+    <div class="tree" id="tree">
+      <div class="trunk"></div>
+      <div class="dots" id="dots"></div>
+    </div>
+
+    <div class="hint" id="hint">Toca el árbol 💖</div>
+
+    <div class="card hidden" id="card">
+      <h1>Feliz San Valentín 💘</h1>
+      <div class="heart">❤️</div>
+      <p><strong>Te amo demasiado, Joshua Alexander.</strong></p>
+      <p>Te voy a amar toda la vida.</p>
+      <p>
+        Tu querida mujer que te ama y te amará siempre,<br>
+        <strong>Samara Josephine Casied Ferrada Fuentes</strong>
+      </p>
+    </div>
+
+  </div>
+
+<script>
+  const dotsContainer = document.getElementById('dots');
+  const scene = document.getElementById('scene');
+  const card = document.getElementById('card');
+  const tree = document.getElementById('tree');
+  const hint = document.getElementById('hint');
+  const music = document.getElementById('music');
+
+  // Crear puntos tipo corazón
+  const heartMap = [
+    "..XX..XX..",
+    ".XXXX.XXXX.",
+    "XXXXXXXXXX",
+    "XXXXXXXXXX",
+    ".XXXXXXXX.",
+    "..XXXXXX..",
+    "...XXXX...",
+    "....XX...."
+  ];
+
+  heartMap.forEach(row => {
+    row.split('').forEach(c => {
+      const d = document.createElement('div');
+      d.className = 'dot';
+      if(c === '.') d.style.visibility = 'hidden';
+      dotsContainer.appendChild(d);
+    });
+  });
+
+  scene.addEventListener('click', () => {
+    tree.classList.add('hidden');
+    hint.classList.add('hidden');
+    card.classList.remove('hidden');
+
+    // activar música
+    music.src = "https://www.youtube.com/embed/o_1aF54DO60?autoplay=1";
+  });
+</script>
+
+</body>
+</html>
