@@ -2,8 +2,12 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <title>Feliz San Valentín ❤️</title>
+  <title>Feliz San Valentín 💌</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuente estilo medieval -->
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel&display=swap" rel="stylesheet">
+
   <style>
     body {
       margin: 0;
@@ -11,112 +15,77 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(135deg, #120018, #3a003a, #ff4b6e);
-      font-family: 'Segoe UI', sans-serif;
-      overflow: hidden;
-      color: white;
+      background: white;
+      font-family: 'Cinzel', serif;
+      color: black;
     }
 
-    .scene {
+    .container {
       position: relative;
-      width: 100vw;
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      text-align: center;
       cursor: pointer;
     }
 
-    .tree {
+    .envelope {
       position: relative;
-      width: 300px;
-      height: 420px;
+      width: 260px;
+      height: 180px;
+      background: #f2f2f2;
+      border: 2px solid #000;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0,0,0,.2);
     }
 
-    .trunk {
+    .flap {
       position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: #e6e6e6;
+      clip-path: polygon(0 0, 100% 0, 50% 60%);
+      transform-origin: top;
+      transition: transform 1s ease;
+      z-index: 3;
+    }
+
+    .letter {
+      position: absolute;
+      bottom: -100%;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: bottom 1s ease;
+      z-index: 2;
+      font-family: 'UnifrakturMaguntia', cursive;
+    }
+
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .open .letter {
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 22px;
-      height: 0;
-      background: linear-gradient(#6b3f2a, #3a1f14);
-      border-radius: 12px;
-      animation: growTrunk 2s forwards;
     }
 
-    @keyframes growTrunk {
-      to { height: 180px; }
+    h1 {
+      margin-top: 0;
+      font-size: 2rem;
     }
 
-    .dots {
-      position: absolute;
-      bottom: 170px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 280px;
-      height: 220px;
-      display: grid;
-      grid-template-columns: repeat(14, 1fr);
-      gap: 6px;
-      opacity: 0;
-      animation: showDots 2s 1.8s forwards;
-    }
-
-    @keyframes showDots {
-      to { opacity: 1; }
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffd1dc, #ff4b6e);
-      animation: float 3s infinite ease-in-out;
-    }
-
-    @keyframes float {
-      0%,100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .hidden { display: none; }
-
-    .card {
-      background: rgba(255,255,255,0.15);
-      padding: 40px;
-      border-radius: 28px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-      max-width: 420px;
-      text-align: center;
-      backdrop-filter: blur(8px);
-      animation: fadeIn 1.2s ease;
-    }
-
-    h1 { font-size: 2.2rem; margin-bottom: 10px; }
-    p { font-size: 1.1rem; line-height: 1.6; }
-
-    .heart {
-      font-size: 3rem;
-      margin: 15px 0;
-      animation: beat 1.2s infinite;
-    }
-
-    @keyframes beat {
-      0%,100% { transform: scale(1); }
-      50% { transform: scale(1.25); }
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
     }
 
     .hint {
-      position: absolute;
-      bottom: 40px;
+      margin-top: 18px;
       font-size: .9rem;
-      opacity: .8;
+      opacity: .6;
     }
 
     iframe { display:none; }
@@ -124,66 +93,39 @@
 </head>
 <body>
 
-  <!-- Música (YouTube) -->
-  <iframe id="music" src="https://www.youtube.com/embed/o_1aF54DO60?enablejsapi=1&autoplay=1&mute=1" allow="autoplay"></iframe>
+<!-- Música -->
+<iframe id="music" src="https://www.youtube.com/embed/o_1aF54DO60?enablejsapi=1&autoplay=1&mute=1" allow="autoplay"></iframe>
 
-  <div class="scene" id="scene">
+<div class="container" id="container">
 
-    <div class="tree" id="tree">
-      <div class="trunk"></div>
-      <div class="dots" id="dots"></div>
-    </div>
-
-    <div class="hint" id="hint">Toca el árbol 💖</div>
-
-    <div class="card hidden" id="card">
-      <h1>Feliz San Valentín 💘</h1>
-      <div class="heart">❤️</div>
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h1>Feliz San Valentín</h1>
       <p><strong>Te amo demasiado, Joshua Alexander.</strong></p>
       <p>Te voy a amar toda la vida.</p>
       <p>
         Tu querida mujer que te ama y te amará siempre,<br>
-        <strong>Samara Josephine Casied Ferrada Fuentes</strong>
+        Samara Josephine Casied Ferrada Fuentes
       </p>
     </div>
-
   </div>
 
+  <div class="hint">Toca la carta 💌</div>
+
+</div>
+
 <script>
-  const dotsContainer = document.getElementById('dots');
-  const scene = document.getElementById('scene');
-  const card = document.getElementById('card');
-  const tree = document.getElementById('tree');
-  const hint = document.getElementById('hint');
+  const container = document.getElementById('container');
+  const envelope = document.getElementById('envelope');
   const music = document.getElementById('music');
 
-  // Crear puntos tipo corazón
-  const heartMap = [
-    "..XX..XX..",
-    ".XXXX.XXXX.",
-    "XXXXXXXXXX",
-    "XXXXXXXXXX",
-    ".XXXXXXXX.",
-    "..XXXXXX..",
-    "...XXXX...",
-    "....XX...."
-  ];
+  let opened = false;
 
-  heartMap.forEach(row => {
-    row.split('').forEach(c => {
-      const d = document.createElement('div');
-      d.className = 'dot';
-      if(c === '.') d.style.visibility = 'hidden';
-      dotsContainer.appendChild(d);
-    });
-  });
-
-  scene.addEventListener('click', () => {
-    tree.classList.add('hidden');
-    hint.classList.add('hidden');
-    card.classList.remove('hidden');
-
-    // activar música
+  container.addEventListener('click', () => {
+    if(opened) return;
+    opened = true;
+    envelope.classList.add('open');
     music.src = "https://www.youtube.com/embed/o_1aF54DO60?autoplay=1";
   });
 </script>
